@@ -1,0 +1,1 @@
+SELECT * from raw.orders LIMIT 10;
