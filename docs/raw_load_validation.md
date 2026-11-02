@@ -1,45 +1,35 @@
 # Raw Load Validation Report
 
-## 1. Run Information
+**Load execution recorded:** 31 October 2026  
+**Evidence:** `logs/raw_load.log` and independently recounted CSV files  
+**Current database state:** not re-queried during this audit.
 
-- Date run: 01-11-2026
-- Python version: 3.14.5
-- pandas version: 3.1.0
-- SQLAlchemy version: 2.1.6
-- psycopg2-binary version: 2.9.13
-- Database name: `olist`
+## Purpose and method
+The raw layer preserves source values without business transformations. The loader reads CSV fields as strings, retains blank fields as empty strings, loads chunks into temporary raw tables, compares source and database row counts, and then replaces the target raw table after the count check.
 
-## 2. CSV and PostgreSQL Row Counts
+## Reconciliation
+See `raw_load_validation.csv` for machine-readable records. All nine CSV row counts rechecked from the supplied archive agree with the database counts written in the load log.
 
-| Source CSV | Raw table | CSV rows | Database rows | Difference | Status |
-|---|---|---:|---:|---:|---|
-| `olist_orders_dataset.csv` | `orders` | 99441 | 99441 | 0 | PASS |
-| `olist_order_items_dataset.csv` | `order_items` | 112650 | 112650 | 0 | PASS |
-| `olist_order_payments_dataset.csv` | `order_payments` | 103886 | 103886 | 0 | PASS |
-| `olist_order_reviews_dataset.csv` | `order_reviews` | 99224 | 99224 | 0 | PASS |
-| `olist_customers_dataset.csv` | `customers` | 99441 | 99441 | 0 | PASS |
-| `olist_sellers_dataset.csv` | `sellers` | 3095 | 3095 | 0 | PASS |
-| `olist_products_dataset.csv` | `products` | 32951 | 32951 | 0 | PASS |
-| `olist_geolocation_dataset.csv` | `geolocation` | 1000163 | 1000163 | 0 | PASS |
-| `product_category_name_translation.csv` | `category_translation` | 71 | 71 | 0 | PASS |
-| **Total** | | **1650882** | **1650882** | **0** | **PASS** |
+| Raw table | CSV rows | Database rows in log | Result |
+|---|---:|---:|---|
+| orders | 99,441 | 99,441 | MATCH |
+| order_items | 112,650 | 112,650 | MATCH |
+| order_payments | 103,886 | 103,886 | MATCH |
+| order_reviews | 99,224 | 99,224 | MATCH |
+| customers | 99,441 | 99,441 | MATCH |
+| sellers | 3,095 | 3,095 | MATCH |
+| products | 32,951 | 32,951 | MATCH |
+| geolocation | 1,000,163 | 1,000,163 | MATCH |
+| category_translation | 71 | 71 | MATCH |
+| **Total rows across files** | **1,550,922** | **1,550,922** | **MATCH** |
 
-## 3. Mismatches
+## Warnings and limitations
+1. The log shows multiple initial load attempts for `olist_orders_dataset.csv`, followed by a validated load; the log does not explain why the earlier attempts were repeated.
+2. The generated `docs/raw_load_validation.csv` is referenced in the log but is absent from the supplied ZIP. This report reconstructs a validation CSV from the archived CSV counts and log results; it is clearly marked as an audit reconstruction.
+3. The current `scripts/01_load_raw.py` in the ZIP does not match a reliable executable version: its temporary table name is a literal string (`load[table_name]_temp`) rather than interpolating the table name, and its encoding string is written as `utf -8-sig`. Therefore, do not assume the archived script exactly reproduces the successful log run.
+4. The log proves the reported load-time row-count checks, not the present database state.
+5. This is row-count reconciliation, not a complete semantic or key-integrity validation.
 
-No row-count mismatches were identified in the results checked. All nine CSV row counts match their corresponding PostgreSQL raw-table row counts.
-
-## 4. Warnings
-
-- No row-count mismatches were observed.
-- Matching row counts do not independently verify column-level accuracy, duplicates, or missing values.
-
-## 5. Final Decision
-
-- [x] PASS — all nine datasets have matching CSV and PostgreSQL row counts.
-- [ ] FAIL — required checks failed.
-- [ ] BLOCKED — validation could not be completed.
-
-## 6. Evidence and Notes
-
-- Evidence: PostgreSQL row-count query and CSV row-count results.
-- Next step: Profile the raw data for column types, null values, duplicates, and key-field quality.
+## Decision
+**PASS — historical raw-load row-count reconciliation**, based on all nine CSV files and the 31 October log.  
+**REVIEW — current reproducibility and live database state**, pending inspection of the current loader and read-only database checks.
