@@ -1,6 +1,6 @@
 # Project Folder Structure and Conventions
 
-The archive contains this project layout (selected entries):
+The supplied project archive contains this layout (selected entries):
 
 ```text
 olist-analytics/
@@ -27,14 +27,14 @@ olist-analytics/
 │   ├── 03_profilling_data.sql
 │   ├── 04_create_staging.sql
 │   └── 05_quality_checks.sql
-├── .env                    # sensitive; deliberately excluded from this package
+├── .env                    # local credential file; do not share
 ├── .gitignore
-├── env.example             # name differs from handbook's .env.example
+├── env.example             # placeholder configuration; filename differs from .env.example
 ├── requirements-lock.txt
 └── SOURCE.md
 ```
 
-The archive also contained a large `venv/` directory and `.git/` metadata. They are not copied into the documentation ZIP.
+The archive also contains a large `venv/` directory and `.git/` metadata. They are not part of the documentation folder. A local `.env` file is present in the project archive and must not be shared.
 
 ## Folder responsibilities
 | Path | Intended contents |
@@ -49,13 +49,13 @@ The archive also contained a large `venv/` directory and `.git/` metadata. They 
 | `powerbi/` | PBIX, theme and dashboard notes at the later visualization stage. |
 | `logs/` | Operational execution logs. |
 | `.env` | Local credentials; never distribute or commit. |
-| `.env.example` | Placeholder-only configuration; handbook spelling. |
+| `env.example` | Placeholder-only configuration; the filename currently omits the leading dot. |
 | `SOURCE.md` | Source URL, retrieval date, revision, license and file inventory. |
-| `README.md` | Project overview and reproducible setup instructions. |
+| `README.md` | Project overview and reproducible setup instructions; not present in the supplied archive. |
 
 ## Naming and organization observations
-- The supplied archive uses `env.example`, whereas the handbook calls for `.env.example`. Standardize only after confirming the intended workflow; never put a real password in either file.
+- The supplied archive uses `env.example`. If the project adopts `.env.example` as its standard name, update references together; never put a real password in either file.
 - The notebook filename ends in `.ipynb.ipynb`; rename only after confirming no external references depend on it.
-- SQL filenames differ from the handbook's sample names. This package preserves the supplied names and records their purpose rather than renaming them.
-- `docs/raw_load_validation.csv` is referenced by the load log but is absent from the supplied archive.
-- `README.md` is not present in the supplied archive.
+- SQL filenames follow the current project naming, including the spelling `03_profilling_data.sql`. References should use the actual filenames until any deliberate rename is completed.
+- `docs/raw_load_validation.csv` is present in the supplied archive; its nine row-count comparisons agree with successful entries in `logs/raw_load.log`.
+- `README.md` is not present in the supplied project archive.

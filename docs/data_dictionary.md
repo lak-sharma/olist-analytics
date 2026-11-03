@@ -1,7 +1,7 @@
 # Data Dictionary
 
 **Scope:** All columns in the nine supplied CSV files.  
-**Type convention:** The raw loader is intended to preserve source fields as text. The type column records the expected typed staging representation where relevant. Exact PostgreSQL raw column types were not re-queried during this audit.
+**Type convention:** The raw loader is intended to preserve source fields as text. The type column records the expected typed staging representation where relevant. Exact PostgreSQL raw column types have not been re-queried.
 
 ## `orders` — source grain: one row per order_id (observed unique)
 

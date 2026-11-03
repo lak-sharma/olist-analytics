@@ -10,13 +10,14 @@ Adapt [—] remix, transform, and build upon the material
 The licensor cannot revoke these freedoms as long as you follow the license terms.
  
 ## File inventory
-File Name | File Size | Row Count
-olist_customers_dataset.csv | 9.03 MB |
-olist_geolocation_dataset.csv | 61.27 MB |
-olist_order_items_dataset.csv | 15.44 MB |
-olist_order_payments_dataset.csv | 5.78 MB |
-olist_order_reviews_dataset.csv | 14.45 MB |
-olist_orders_dataset.csv | 17.65 MB |
-olist_products_dataset.csv | 2.38 MB |
-olist_sellers_dataset.csv | 174.7 kB |
-product_category_name_translation.csv | 2.61 kB |
+| CSV file | Rows | Columns | Size (bytes) | Presence |
+|---|---:|---:|---:|---|
+| `olist_customers_dataset.csv` | 99,441 | 5 | 9,033,957 bytes | Present |
+| `olist_geolocation_dataset.csv` | 1,000,163 | 5 | 61,273,883 bytes | Present |
+| `olist_order_items_dataset.csv` | 112,650 | 7 | 15,438,671 bytes | Present |
+| `olist_order_payments_dataset.csv` | 103,886 | 5 | 5,777,138 bytes | Present |
+| `olist_order_reviews_dataset.csv` | 99,224 | 7 | 14,451,670 bytes | Present |
+| `olist_orders_dataset.csv` | 99,441 | 8 | 17,654,914 bytes | Present |
+| `olist_products_dataset.csv` | 32,951 | 9 | 2,379,446 bytes | Present |
+| `olist_sellers_dataset.csv` | 3,095 | 4 | 174,703 bytes | Present |
+| `product_category_name_translation.csv` | 71 | 2 | 2,613 bytes | Present |

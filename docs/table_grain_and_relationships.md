@@ -16,7 +16,7 @@
 ## Why direct fact-to-fact joins distort totals
 Suppose one order has two item rows and two payment rows. Joining `order_items` directly to `order_payments` on `order_id` creates four rows for that order (2 × 2). Summing item prices after this join doubles item revenue; summing payment values doubles payment totals.
 
-Use the handbook's safe pattern: aggregate each fact to a common order grain before joining, or analyze each fact independently.
+Use a safe aggregation pattern: aggregate each fact to a common order grain before joining, or analyze each fact independently.
 
 ```sql
 WITH item_by_order AS (

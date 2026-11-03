@@ -14,7 +14,7 @@
 - `logs/raw_load.log` records successful writes to `raw.orders`, `raw.order_items`, `raw.order_payments`, `raw.order_reviews`, `raw.customers`, `raw.sellers`, `raw.products`, `raw.geolocation` and `raw.category_translation`.
 
 ## What is not independently verified now
-No live connection was made during this audit. The archive does not establish the current state of the database, current schema list, present table row counts, or exact PostgreSQL server version. The VS Code setup note itself marks its connection tests as not run.
+The supplied files do not establish the current database state, current schema list, present table row counts, or exact PostgreSQL server version. The VS Code setup note itself marks its connection tests as not run.
 
 ## Safe next step
 Run the read-only tests in `sql/00_vscode_connection_test.sql` using the VS Code connection profile for `olist`. Record each actual result in `docs/vscode_postgresql_setup.md`. Never paste or record the database password.

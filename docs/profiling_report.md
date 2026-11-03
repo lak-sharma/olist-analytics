@@ -1,6 +1,6 @@
 # Raw Data Profiling Report
 
-**Audit date:** 2 November 2026  
+**Profile date:** 2 November 2026  
 **Method:** pandas read of the nine archived CSVs as strings (`keep_default_na=False`, UTF-8 with BOM support). This is a file-level profile, not a PostgreSQL query run. Counts are computed from the supplied archive.
 
 ## Table-by-table profile
@@ -79,9 +79,9 @@
 - Orders: empty values are present in approval and delivery timestamp columns. A missing delivered timestamp must not automatically be labelled late.
 
 ## Limitations / pending work
-- The archive contains `sql/03_profilling_data.sql` and `scripts/02_profile_csvs.py`, but no saved terminal output, profiling log or completed handbook-formatted profiling report.
-- The simple audit profile above records row/column counts, empty strings, exact duplicates and selected identifier cardinalities. It does not yet provide exhaustive per-column NULLs, candidate-key proofs for every table, all date parse failures, all category frequencies, or validated foreign-key coverage.
-- The large geolocation file was fully read for this audit; for repeatable local profiling, consider chunking if memory is constrained.
+- The archive contains `sql/03_profilling_data.sql` and `scripts/02_profile_csvs.py`, but no saved terminal output, profiling log or completed, reproducible profiling report.
+- The profile above records row/column counts, empty strings, exact duplicates and selected identifier cardinalities. It does not yet provide exhaustive per-column NULLs, candidate-key proofs for every table, all date parse failures, all category frequencies, or validated foreign-key coverage.
+- The large geolocation file was fully read for this profile; for repeatable local profiling, consider chunking if memory is constrained.
 
 ## Decisions
 - Preserve source CSVs unchanged.

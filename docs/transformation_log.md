@@ -1,11 +1,11 @@
 # Transformation Log
 
-**Format:** Handbook Section 12.4 structure, expanded with execution status and audit fields.  
+**Format:** Structured transformation register with execution status and validation fields.  
 **Important:** The presence of transformation SQL is not proof that it was executed. All rules below are classified as pending or requiring investigation unless a file-level observation is explicitly stated.
 
 The authoritative structured register is `transformation_log.csv`.
 
-## Handbook column pattern
+## Transformation record fields
 | Source field | Problem found | Rule | Validation | Decision owner/date |
 |---|---|---|---|---|
 | timestamp columns | Empty string / parse failure | Convert empty string to NULL; parse to timestamp | Count NULLs and compare parse failures | Fill after profiling |

@@ -1,10 +1,10 @@
 # Olist E-Commerce Analytics — Project Overview
 
-**Evidence cut-off:** 2 November 2026  
-**Documentation boundary:** Handbook Sections 1–13.3 only.
+**Evidence cut-off:** 3 November 2026  
+**Current scope:** Source acquisition, raw loading, profiling, staging preparation, and quality-check documentation.
 
 ## 1. Business objective
-The handbook's central question is: **What is driving revenue and customer satisfaction, and where are the operational risks?**
+The project's central question is: **What is driving revenue and customer satisfaction, and where are the operational risks?**
 
 The project is intended to support:
 - **Head of Sales:** monthly revenue and order trends, category contribution, geographic performance and average order value.
@@ -14,7 +14,7 @@ The project is intended to support:
 ## 2. Workflow
 Dataset acquisition → raw storage → profiling → cleaning → quality checks → analytical model → SQL analysis → Python EDA → Power BI → executive summary.
 
-This documentation package records only the stages through the Section 13.3 quality-report format. Later stages are outside this package's scope.
+This documentation folder covers the project work recorded to date, through the quality-report stage. Dashboard development and later analysis stages are not evidenced in this package.
 
 ## 3. Technologies evidenced in the project
 | Technology | Evidence / status |
@@ -31,9 +31,9 @@ This documentation package records only the stages through the Section 13.3 qual
 ## 4. Evidence principles
 - A file's existence proves that an artifact was created, not that it was executed.
 - `logs/raw_load.log` is execution evidence for the raw load at the time recorded.
-- The CSVs are independently readable and their row counts were rechecked for this audit.
-- No live database connection was made during this audit. Current database contents, schema state and current row counts are therefore not independently confirmed.
-- Profiling metrics in `profiling_report.md` are computed directly from the supplied CSVs during this audit; they are not represented as PostgreSQL query output.
+- The CSVs are readable, and their row counts agree with the historical load log.
+- Current database contents, schema state, and row counts have not been independently confirmed.
+- Profiling metrics in `profiling_report.md` are computed from the source CSVs and are not represented as PostgreSQL query output.
 - SQL staging and quality scripts are treated as authored code, not as successful execution evidence.
 
 ## 5. Current high-level status

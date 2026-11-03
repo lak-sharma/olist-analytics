@@ -6,9 +6,9 @@
 - The archive contains no staging execution log, query result export or saved raw-versus-staging comparison report.
 
 ## Code review findings
-1. The `staging.orders` script aliases `order_approved_at` as `order_purchase_at`, which is inconsistent with the handbook's expected `order_approved_at` name.
-2. Product description length is aliased with the source misspelling retained as `product_description_lenght`; the handbook uses `product_description_length`.
-3. Review title is aliased as `review_comments_title`, whereas the handbook expects `review_comment_title`.
+1. The `staging.orders` script aliases `order_approved_at` as `order_purchase_at`, which makes the staged column name inconsistent with the source field name `order_approved_at` and the intended dictionary naming.
+2. Product description length is aliased with the source misspelling retained as `product_description_lenght`; the data dictionary uses `product_description_length`.
+3. Review title is aliased as `review_comments_title`, which differs from the source column name `review_comment_title`.
 4. The file comments include row counts but comments are not execution evidence.
 5. The script contains `DROP TABLE IF EXISTS` statements; understand dependencies and back up any work before rerunning.
 

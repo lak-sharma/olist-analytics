@@ -1,30 +1,32 @@
 # Documentation Index
 
-**Package date:** 2 November 2026  
-**Coverage:** Olist E-Commerce Analytics handbook Sections 1–13.3 only.
+This folder contains project notes, source profiling, table definitions, transformation decisions, and validation records for the Olist E-Commerce Analytics project.
 
 | File | Purpose |
 |---|---|
-| `project_overview.md` | Business objective, stakeholders, workflow and tools |
-| `project_folder_structure.md` | Actual folder layout and conventions |
-| `dataset_source_and_inventory.md` | Provenance recorded in SOURCE.md and CSV inventory |
-| `environment_setup.md` | Python, VS Code, packages, Git and credential evidence |
-| `database_setup.md` | PostgreSQL configuration evidence and pending checks |
-| `raw_load_validation.csv` | Machine-readable CSV/database row-count reconciliation |
-| `raw_load_validation.md` | Raw loading process, evidence, warnings and decision |
-| `profiling_report.md` | File-level profiling metrics and unresolved profile tasks |
-| `customer_identifier_analysis.md` | `customer_id` vs `customer_unique_id` findings |
-| `data_dictionary.md` | Field meanings, raw/expected types, relationships and limitations |
-| `table_grain_and_relationships.md` | Table grain, joins and fact-to-fact fanout warning |
-| `transformation_log.csv` | Detailed transformation decision register |
-| `transformation_log.md` | Handbook Section 12.4 structure and status interpretation |
-| `staging_validation.md` | Staging SQL review and validation status |
-| `quality_checks.md` | DQ-001 to DQ-005 and additional test register |
-| `quality_report.md` | Section 13.3 report format with evidence-based statuses |
-| `documentation_coverage_checklist.md` | Coverage audit for Sections 1–13.3 |
+| `project_overview.md` | Business objective, stakeholders, workflow, tools, and current project status |
+| `project_folder_structure.md` | Observed project layout and directory conventions |
+| `../SOURCE.md` | Dataset provenance, license notes, and source CSV inventory |
+| `environment_setup.md` | Python environment, packages, workspace configuration, and security notes |
+| `database_setup.md` | PostgreSQL configuration and checks still requiring live verification |
+| `vscode_postgresql_setup.md` | VS Code/PostgreSQL connection workflow and unfilled verification results |
+| `raw_load_validation.csv` | Source CSV and historical database row-count reconciliation |
+| `raw_load_validation.md` | Raw loading method, historical evidence, limitations, and decision |
+| `profiling_report.md` | File-level profiles, anomalies, and outstanding profiling work |
+| `customer_identifier_analysis.md` | Customer identifiers, order-status distribution, and repeat-order findings |
+| `data_dictionary.md` | Source columns, meanings, types, relationships, and limitations |
+| `table_grain_and_relationships.md` | Table grain, join keys, and fact-table fan-out risks |
+| `transformation_log.csv` | Structured register of transformation rules, validation, and decisions |
+| `transformation_log.md` | Transformation status definitions and decision process |
+| `staging_validation.md` | Staging SQL review and unverified validation checks |
+| `quality_checks.md` | Data-quality test register and implementation issues |
+| `quality_report.md` | Results and investigation actions for quality checks |
+| `documentation_coverage_checklist.md` | Status of documentation deliverables and remaining evidence gaps |
 
 ## Supporting project files
-The ZIP package also includes the relevant original `SOURCE.md`, `logs/raw_load.log`, `scripts/`, `sql/`, `.gitignore`, `env.example`, and the existing VS Code setup note where available.
 
-## Security / exclusions
-The package deliberately excludes `.env`, `venv/`, `.git/`, raw CSV files and PBIX binaries. No passwords or private connection strings should be distributed.
+The project archive contains `SOURCE.md`, `logs/raw_load.log`, Python scripts, SQL scripts, `.gitignore`, `env.example`, a package snapshot, and a VS Code setup note. A `README.md` was not present in the supplied project archive. The project archive also contained a local `.env` file; do not redistribute it, and rotate its credential before using or sharing the archive again.
+
+## File boundaries
+
+This folder contains documentation only. Raw source CSVs, the virtual environment, Git metadata, local credentials, logs, executable scripts, SQL scripts, and Power BI binaries belong in their relevant project locations rather than in this documentation-only ZIP. Supporting files may be referenced by relative path when they are part of the full project.

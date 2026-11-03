@@ -1,21 +1,23 @@
-# Documentation Coverage Checklist — Handbook Sections 1–13.3
+# Documentation Coverage Checklist
 
-| Handbook section | Required deliverable | Existing file / evidence | Action taken | Completion status |
+| Project stage | Expected evidence | Documentation / source evidence | Status | Remaining work |
 |---|---|---|---|---|
-| 1 | Objective, stakeholders, workflow, tools | Handbook + project artifacts | Created `project_overview.md` | CREATED |
-| 2 | Folder structure and conventions | ZIP tree | Created `project_folder_structure.md` | CREATED |
-| 3 | Provenance and file inventory | `SOURCE.md`, nine CSVs | Created inventory with independently recounted rows and sizes | UPDATED / CREATED |
-| 4 | PostgreSQL setup and schemas | SQL setup scripts; VS Code setup note | Created `database_setup.md`; live tests remain pending | PARTIALLY COMPLETED |
-| 5 | Python environment | `venv`, settings, lock file, notebook | Created `environment_setup.md`; no fresh machine-side verification | PARTIALLY COMPLETED |
-| 6 | Credential and Git safety | `.env`, `.gitignore`, `env.example` | Security warning documented; secret excluded | PARTIALLY COMPLETED |
-| 7 | Raw load process | `scripts/01_load_raw.py`, `logs/raw_load.log` | Reviewed; script/log mismatch documented | PARTIALLY COMPLETED |
-| 8 | Raw load validation | `logs/raw_load.log`; raw CSVs | Reconstructed validation CSV and report | UPDATED / CREATED |
-| 9 | Profiling report | SQL/Python profiling scripts; CSVs | Created file-level profiling report | PARTIALLY COMPLETED |
-| 10 | Customer identifier analysis | Profiling SQL + customer/order CSVs | Created analysis from CSV evidence; database rerun pending | CREATED / PARTIALLY COMPLETED |
-| 11 | Data dictionary and grain | CSV headers + handbook templates | Created dictionary for all source columns and grain notes | CREATED |
-| 12 | Transformation log and staging validation | `sql/04_create_staging.sql` | Created structured transformation log and staging report; execution pending | PARTIALLY COMPLETED |
-| 13.1–13.2 | Quality test suite | `sql/05_quality_checks.sql`, Python check script | Created test register and documented code defects | PARTIALLY COMPLETED |
-| 13.3 | Quality report format and actual status | Handbook format; no saved executed results | Created report with actual evidence and NOT RUN statuses | CREATED / PARTIALLY COMPLETED |
+| Project definition | Objective, stakeholders, workflow, tools | `project_overview.md` | Documented | Update as project scope changes |
+| Folder conventions | Actual project layout and directory purpose | `project_folder_structure.md`, project archive | Documented with observations | Add a root `README.md` to the project when ready |
+| Dataset provenance | Source URL, retrieval date, revision, license, file inventory | `../SOURCE.md`, raw CSV files | Present; source URL formatting needs a small correction in root `SOURCE.md` | Correct the trailing character in the URL and verify license wording before publication |
+| Environment | Python environment and package evidence | `environment_setup.md`, `requirements-lock.txt`, notebook | Partially verified from archive | Recheck interpreter and packages on the working machine |
+| Database connection | Database, user, schemas, tables, server version | `database_setup.md`, `vscode_postgresql_setup.md`, SQL connection test | Not fully verified | Run read-only connection tests and record actual outputs |
+| Credential safety | Ignore rules and safe configuration template | `.gitignore`, `env.example`, `environment_setup.md` | Requires action | Rotate the credential included in the uploaded archive; keep `.env` out of shared files |
+| Raw load | Reproducible loader and execution log | `scripts/01_load_raw.py`, `logs/raw_load.log` | Historical execution evidenced; current script has defects | Correct the temporary-table name and encoding string, then test on a safe database copy |
+| Raw row-count validation | CSV/table counts for each source file | `raw_load_validation.csv`, `raw_load_validation.md`, `logs/raw_load.log` | Historical reconciliation documented | Re-query current database if present-state confirmation is needed |
+| Profiling | Row/column counts, missing values, duplicates, key and category checks | `profiling_report.md`, profiling scripts | Partial | Complete remaining key, date-parse, category, and relationship checks |
+| Customer identifiers | Identifier cardinalities and repeat-order logic | `customer_identifier_analysis.md`, raw CSVs, profiling SQL | Partial | Correct the duplicated reverse-mapping query and record its actual result |
+| Dictionary and grain | Column definitions, types, keys, join caveats | `data_dictionary.md`, `table_grain_and_relationships.md` | Documented; observed types not fully re-queried | Confirm actual raw/staging types from PostgreSQL |
+| Transformations | Rule, validation, result, status, owner/date | `transformation_log.csv`, `transformation_log.md`, `sql/04_create_staging.sql` | Rules documented; execution not verified | Fix inconsistent aliases, execute staging safely, and record outcomes |
+| Staging validation | Row-count, cast, null, and status checks | `staging_validation.md`, `sql/04_create_staging.sql` | Not verified | Run and save actual results for each staged table |
+| Data-quality tests | Key uniqueness, orphan items, score range, chronology, financial checks | `quality_checks.md`, `sql/05_quality_checks.sql`, `scripts/03_quality_check.py` | Partially documented; suite not fully valid/executed | Correct orphan-item SQL and Python check labels; execute and investigate results |
+| Quality report | Test ID, test, result, status, investigation/action | `quality_report.md` | Format and historical status documented; staging results remain unverified | Populate with actual test results and assign investigation owners/dates |
 
-## Audit conclusion
-The documentation artifacts through Section 13.3 are now assembled in this package, but documentation creation is not the same as completion of every technical milestone. Database-side profiling, staging validation and most quality tests remain pending. Do not claim 100% project completion.
+## Overall status
+
+The documentation describes the current evidence without treating the existence of a script as proof that it ran. Historical raw-load row-count checks are recorded for all nine CSVs. Current database state, staging creation, and most staging-level quality checks are not independently verified in the supplied archive.

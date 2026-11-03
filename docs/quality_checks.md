@@ -1,6 +1,6 @@
 # Data Quality Checks — Test Register
 
-The handbook's Section 13.1 tests are documented below. `NOT RUN` means no actual staging SQL/Python result is present in the supplied archive.
+ Data Quality Checks tests are documented below. `NOT RUN` means no actual staging SQL/Python result is present in the supplied archive.
 
 | Test ID | Test | Method / acceptance logic | Current status |
 |---|---|---|---|
@@ -20,7 +20,7 @@ The handbook's Section 13.1 tests are documented below. `NOT RUN` means no actua
 
 ## Code review issues to fix before execution
 - In `sql/05_quality_checks.sql`, the orphan-item query joins `staging.order_items` to itself with an INNER JOIN and then tests the joined alias for NULL. This cannot detect orphan orders. It should LEFT JOIN `staging.orders` on `order_id` and test `o.order_id IS NULL`.
-- The same SQL file does not use the handbook's exact DQ identifiers or save results.
+- The SQL file does not label the checks with the DQ identifiers used in `quality_report.md` or save results.
 - `scripts/03_quality_check.py` labels the review-score range query as `"Invalid Order_ids"`; the query itself checks invalid review scores. Its duplicate-order query counts duplicate groups, not duplicate rows.
 - The SQL scripts reference `staging.*`, but the archive does not prove staging tables currently exist.
 

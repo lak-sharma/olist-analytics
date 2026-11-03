@@ -3,7 +3,7 @@
 ## Verified from archive
 | Item | Evidence | Status |
 |---|---|---|
-| Python version | `venv/pyvenv.cfg` and `docs/vscode_postgresql_setup.md` record Python 3.14.5 | Archive evidence; not re-run on the user's computer during this audit |
+| Python version | `venv/pyvenv.cfg` and `docs/vscode_postgresql_setup.md` record Python 3.14.5 | Archive evidence; not re-run on the current machine |
 | Virtual environment | `venv/` folder exists | Present; excluded from package |
 | VS Code interpreter | `.vscode/settings.json` points to `${workspaceFolder}\venv\Scripts\python.exe` | Configured in workspace file |
 | VS Code extensions | Recommendations include Python, Jupyter and PostgreSQL extensions | Recommendations only; installed state not verified |
@@ -19,10 +19,10 @@
 - VS Code PostgreSQL connection tests 1–7 are marked `not run`.
 - The note explicitly says the current database state needs to be verified.
 
-This is not a live verification from this audit.
+These values are recorded from prior setup evidence; the current database state has not been verified.
 
 ## Credentials and Git
-- `.env` exists in the uploaded archive and contains a credential. Its contents are intentionally not reproduced.
+- A local `.env` file containing a database credential was included in the project archive. Do not distribute it; rotate the credential and update the local configuration.
 - `.gitignore` excludes `.env`, `.env.*` (with an exception for `.env.example`), `venv/`, `.venv/`, caches, logs, raw/processed data and PBIX files.
 - The archive's placeholder file is named `env.example`, not `.env.example`.
 - Because the uploaded ZIP contains a real local credential, rotate/change that database password and replace the local `.env` value. Do not distribute the original archive.
