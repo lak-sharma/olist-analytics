@@ -18,7 +18,7 @@ AND review_score NOT BETWEEN 1 AND 5;
 -- 4) Orphan order items
 SELECT COUNT(*) AS orphan_order_items
 FROM staging.order_items AS i
-JOIN staging.order_items AS o
+LEFT JOIN staging.order_items AS o
 ON i.order_id = o.order_id
 WHERE o.order_id IS NULL;
 

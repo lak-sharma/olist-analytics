@@ -48,6 +48,13 @@ ORDER BY customer_record;
 
 SELECT * FROM RAW.ORDERS;
 
+--Checking wheather reverse is true as well
+SELECT customer_unique_id,
+       COUNT(DISTINCT customer_id) AS customer_ids
+FROM raw.customers
+GROUP BY customer_unique_id
+HAVING COUNT(DISTINCT customer_id) > 1;
+
 --Orders per unique customer
 SELECT c.customer_unique_id,
 	   COUNT(DISTINCT o.order_id) AS order_per_customer
