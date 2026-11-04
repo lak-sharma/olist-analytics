@@ -18,8 +18,7 @@ AND review_score NOT BETWEEN 1 AND 5;
 -- 4) Orphan order items
 SELECT COUNT(*) AS orphan_order_items
 FROM staging.order_items AS i
-LEFT JOIN staging.order_items AS o
-ON i.order_id = o.order_id
+LEFT JOIN staging.order_items o USING(order_id)
 WHERE o.order_id IS NULL;
 
 -- 5) Negative prices or freight: investigate, do not auto-delete
@@ -36,9 +35,20 @@ FROM staging.orders
 WHERE order_delivered_customer_date < order_purchase_timestamp
 	or order_estimated_delivery_date < order_purchase_timestamp;
 
--- 7) Item and payment totals must be calculated separately
-SELECT SUM(price) AS items_revenue, SUM(freight_value) AS freight_total
-FROM staging.order_items;
-SELECT SUM(payment_value) AS payment_total
-FROM staging.order_payments;
+-- 7) Checking item_revenue, freight and payment_value 
+WITH item_by_order AS (
+  SELECT order_id, SUM(price) AS item_revenue,
+         SUM(freight_value) AS freight
+  FROM staging.order_items
+  GROUP BY order_id
+),
+payment_by_order AS (
+  SELECT order_id, SUM(payment_value) AS payment_value
+  FROM staging.order_payments
+  GROUP BY order_id
+)
+SELECT o.order_id, i.item_revenue, i.freight, p.payment_value
+FROM staging.orders o
+LEFT JOIN item_by_order i USING (order_id)
+LEFT JOIN payment_by_order p USING (order_id);
 

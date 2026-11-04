@@ -39,7 +39,7 @@ SELECT
 	NULLIF(payment_value,'')::numeric(12,2) AS payment_value
 FROM raw.order_payments;
 
---Transforming raw.customers into staging raw.customers 
+--Transforming raw.customers into staging.customers 
 DROP TABLE IF EXISTS staging.customers;
 CREATE TABLE staging.customers AS 
 SELECT 
@@ -56,7 +56,7 @@ CREATE TABLE staging.products AS
 SELECT 
 	NULLIF(product_id,'') AS product_id,
 	NULLIF(product_category_name,'') AS product_category_name,
-	NULLIF(product_name_lenght,'')::integer AS product_name_length,
+	NULLIF(product_name_lenght,'')::integer AS product_name_lenght,
 	NULLIF(product_description_lenght,'')::integer AS product_description_lenght,
 	NULLIF(product_photos_qty,'')::integer AS product_photos_qty,
 	NULLIF(product_weight_g,'')::numeric AS product_weight_g,
@@ -82,7 +82,7 @@ SELECT
 	NULLIF(review_id,'') AS review_id,
 	NULLIF(order_id,'') AS order_id,
 	NULLIF(review_score,'')::integer AS review_score,
-	NULLIF(review_comment_title,'') AS review_comments_title,
+	NULLIF(review_comment_title,'') AS review_comment_title,
 	NULLIF(review_comment_message,'') AS review_comment_message,
 	NULLIF(review_creation_date,'')::timestamp AS review_creation_date,
 	NULLIF(review_answer_timestamp,'')::timestamp AS review_answer_timestamp
@@ -117,5 +117,7 @@ FROM staging.orders
 GROUP BY order_status;
 
 
-select * from staging.orders;
+select * from staging.products;
+select * from raw.products;
+
 
