@@ -62,10 +62,7 @@ olist-analytics/
 ├── SOURCE.md
 ├── .env.example
 ├── .gitignore
-├── requirements-lock.txt
-├── data/
-│   ├── raw/                 # Download source CSVs here;
-│   └── processed/          
+├── requirements-lock.txt       
 ├── docs/
 │   ├── FINAL_PROJECT_REVIEW.md
 │   ├── SETUP_AND_EXECUTION.md
