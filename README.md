@@ -2,7 +2,7 @@
 
 An end-to-end data analytics portfolio project using the Brazilian E-Commerce Public Dataset by Olist. The project uses **Python, PostgreSQL, SQL, Jupyter Notebook, and Power BI** to investigate sales performance, product categories, customer purchasing behaviour, and delivery experience.
 
-> **Project status:** The Python files pass a syntax compilation check, the notebooks pass JSON validation, and the included secret scan passes on the reviewed project snapshot. The SQL workflow and Power BI report have been reviewed statically. A fresh end-to-end database run and a Power BI refresh/model audit have been performed in this review environment. See [`docs/FINAL_PROJECT_REVIEW.md`](docs/FINAL_PROJECT_REVIEW.md) before treating all metrics as fully validated.
+> **Project status:** The Python files pass a syntax compilation check, the notebooks pass JSON validation, and the included secret scan passes on the reviewed project snapshot. The SQL workflow and Power BI report have been reviewed statically. A fresh end-to-end database run and a Power BI refresh/model audit have been performed in this review environment. 
 
 ## Business objective
 
