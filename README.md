@@ -63,11 +63,12 @@ olist-analytics/
 ├── .env.example
 ├── .gitignore
 ├── requirements-lock.txt       
-├── docs/
-│   ├── FINAL_PROJECT_REVIEW.md
-│   ├── SETUP_AND_EXECUTION.md
-│   ├── KPI_DEFINITIONS.md
-│   └── raw_load_validation.csv
+└── docs/
+    ├── Business_results.md
+    ├── DATA_DICTIONARY.md
+    ├── KPI_DEFINITIONS.md
+    ├── SETUP_AND_EXECUTION.md
+    ├── SQL_WORKFLOW.md
 ├── Notebook/
 │   ├── 01Checking_kpi.ipynb
 │   ├── 02_exploratory_analysis.ipynb
