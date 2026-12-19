@@ -1,10 +1,10 @@
 # Data source
 - Dataset: Brazilian E-Commerce Public Dataset by Olist
-- Source URL: https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce |
+- Source URL: https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce
 - Date accessed: 2026-10-31
 - Downloaded version / revision: 'Version 2'
 - License shown on source page: CC BY-NC-SA 4.0
-- Attribution / reuse notes:You are free to:
+- Attribution / reuse notes: You are free to:
 Share [—] copy and redistribute the material in any medium or format
 Adapt [—] remix, transform, and build upon the material
 The licensor cannot revoke these freedoms as long as you follow the license terms.

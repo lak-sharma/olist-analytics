@@ -163,8 +163,8 @@ FROM seller_orders
 GROUP BY seller_id
 ORDER BY on_time_rate_pct DESC, seller_id;
 
---8 How much revenue does each individual product contribute to total item revenue?
---Query1 Category concentration / Pareto analysis.
+--8 How concentrated is item revenue across product categories?
+--Category-level Pareto analysis.
 WITH category_revenue AS (
     SELECT
         COALESCE(t.product_category_name_english,
@@ -201,3 +201,38 @@ ORDER BY item_revenue DESC, category;
 
 
 
+
+
+--9. How much eligible item revenue does each individual product contribute?
+--Grain: one row per product_id. This is a product-level ranking, not a category Pareto.
+WITH product_revenue AS (
+    SELECT
+        i.product_id,
+        COALESCE(t.product_category_name_english, p.product_category_name, '(unknown)') AS category,
+        SUM(i.price) AS item_revenue
+    FROM staging.order_items AS i
+    JOIN staging.orders AS o USING (order_id)
+    LEFT JOIN staging.products AS p USING (product_id)
+    LEFT JOIN staging.category_translation AS t USING (product_category_name)
+    WHERE o.order_status NOT IN ('canceled', 'unavailable')
+    GROUP BY i.product_id, t.product_category_name_english, p.product_category_name
+), ranked_products AS (
+    SELECT
+        product_id,
+        category,
+        item_revenue,
+        SUM(item_revenue) OVER (
+            ORDER BY item_revenue DESC, product_id
+            ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW
+        ) AS cumulative_revenue,
+        SUM(item_revenue) OVER () AS total_revenue
+    FROM product_revenue
+)
+SELECT
+    product_id,
+    category,
+    item_revenue,
+    ROUND(item_revenue / NULLIF(total_revenue, 0) * 100, 2) AS revenue_share_pct,
+    ROUND(cumulative_revenue / NULLIF(total_revenue, 0) * 100, 2) AS cumulative_share_pct
+FROM ranked_products
+ORDER BY item_revenue DESC, product_id;

@@ -1,4 +1,4 @@
-# Local environment and secrets
+# Secrets and local configuration
 .env
 .env.*
 !.env.example
@@ -8,23 +8,27 @@ venv/
 .venv/
 __pycache__/
 *.py[cod]
-
-# Jupyter temporary files
 .ipynb_checkpoints/
 
-# Logs
+# Runtime logs
 logs/
 *.log
 
-# Dataset files
-data/raw/
-data/processed/
+# Source and generated data are downloaded/generated locally, not committed
+data/raw/*
+!data/raw/README.md
+data/processed/*
+!data/processed/README.md
 
-# Local database dumps and temporary exports
+# Generated validation output (create locally by running the raw loader)
+docs/raw_load_validation.csv
+
+# Local database backups and temporary exports
 *.sql.gz
 *.dump
-
-# Temporary Power BI files
-*.tmp
 *.bak
+*.tmp
+
+# Power BI temporary/backup files (the final .pbix is intentionally included)
 ~*.pbix
+*.pbix.tmp

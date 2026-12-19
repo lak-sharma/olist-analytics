@@ -1,6 +1,6 @@
 # Olist E-Commerce Analytics
 
-This is a  end-to-end data analytics portfolio project using the Brazilian E-Commerce Public Dataset by Olist. The project uses **Python, PostgreSQL, SQL, Jupyter Notebook, and Power BI** to investigate sales performance, product categories, customer purchasing behaviour, and delivery experience.
+An end-to-end data analytics portfolio project using the Brazilian E-Commerce Public Dataset by Olist. The project uses **Python, PostgreSQL, SQL, Jupyter Notebook, and Power BI** to investigate sales performance, product categories, customer purchasing behaviour, and delivery experience.
 
 > **Project status:** The Python files pass a syntax compilation check, the notebooks pass JSON validation, and the included secret scan passes on the reviewed project snapshot. The SQL workflow and Power BI report have been reviewed statically. A fresh end-to-end database run and a Power BI refresh/model audit have been performed in this review environment. See [`docs/FINAL_PROJECT_REVIEW.md`](docs/FINAL_PROJECT_REVIEW.md) before treating all metrics as fully validated.
 
@@ -64,8 +64,8 @@ olist-analytics/
 ├── .gitignore
 ├── requirements-lock.txt
 ├── data/
-│   ├── raw/                 # Download source CSVs here; CSVs are not committed
-│   └── processed/           # Generated files; not committed
+│   ├── raw/                 # Download source CSVs here;
+│   └── processed/          
 ├── docs/
 │   ├── FINAL_PROJECT_REVIEW.md
 │   ├── SETUP_AND_EXECUTION.md
@@ -130,26 +130,68 @@ See [`docs/SETUP_AND_EXECUTION.md`](docs/SETUP_AND_EXECUTION.md) for full instru
 
 ## Data pipeline
 
-```text
-Olist CSV source files
-        │
-        ▼
-Python inspection / profiling
-        │
-        ▼
-PostgreSQL raw schema
-        │
-        ▼
-PostgreSQL staging schema
-  (cleaned types, keys, constraints)
-        │
-        ▼
-PostgreSQL analytics views
-  (order-level, payment, product, review, customer)
-        │
-        ├── SQL business questions
-        ├── Python notebooks
-        └── Power BI report
+```olist-analytics/
+│
+├── README.md
+├── SOURCE.md
+├── .env.example
+├── .gitignore
+├── requirements-lock.txt
+│
+├── .vscode/
+│   ├── extensions.json
+│   └── settings.json
+│
+├── data/
+│   ├── raw/
+│   │   └── README.md
+│   │
+│   └── processed/
+│       └── README.md
+│
+├── Notebook/
+│   ├── 01Checking_kpi.ipynb
+│   ├── 02_exploratory_analysis.ipynb
+│   └── 03_pareto_diagram.ipynb
+│
+├── scripts/
+│   ├── 01_load_raw.py
+│   ├── 02_profile_csvs.py
+│   ├── 03_quality_check.py
+│   ├── check_no_secrets.py
+│   ├── db_connection.py
+│   ├── inspect_csvs.py
+│   └── logging_config.py
+│
+├── sql/
+│   ├── 00 Test database connection.sql
+│   ├── 01 Create database schemas.sql
+│   ├── 02 Inspect tables and columns.sql
+│   ├── 03 Profile data.sql
+│   ├── 04 Create staging tables.sql
+│   ├── 05 Check data quality.sql
+│   ├── 06 Build analytical views.sql
+│   └── 07 Answer business questions.sql
+│
+├── powerbi/
+│   └── Olist_analysis_report.pbix
+│
+└── docs/
+    ├── Business_results.md
+    ├── DATA_DICTIONARY.md
+    ├── FINAL_PACKAGE_CONTENTS.txt
+    ├── FINAL_PROJECT_REVIEW.md
+    ├── GITHUB_PUBLISHING.md
+    ├── KPI_DEFINITIONS.md
+    ├── LINKEDIN_POST.md
+    ├── SETUP_AND_EXECUTION.md
+    ├── SQL_WORKFLOW.md
+    │
+    └── Images/
+        ├── customer-behavior.webp
+        ├── delivery-satisfaction.webp
+        ├── executive-overview.webp
+        └── sales-product.webp
 ```
 
 ## Key modelling choices
@@ -189,4 +231,4 @@ This repository's analysis code is provided as a portfolio project. The Olist da
 
 ## Author / portfolio
 
-Add your own name, LinkedIn profile, and contact details here before publishing. Do not add private phone numbers, email addresses, database credentials, or other personal information unless you intend them to be public.
+[`Author`](Lakshay Sharma), [`LINKDIN`]()
