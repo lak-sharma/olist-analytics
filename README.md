@@ -142,12 +142,6 @@ See [`docs/SETUP_AND_EXECUTION.md`](docs/SETUP_AND_EXECUTION.md) for full instru
 │   ├── extensions.json
 │   └── settings.json
 │
-├── data/
-│   ├── raw/
-│   │   └── README.md
-│   │
-│   └── processed/
-│       └── README.md
 │
 ├── Notebook/
 │   ├── 01Checking_kpi.ipynb
@@ -179,11 +173,7 @@ See [`docs/SETUP_AND_EXECUTION.md`](docs/SETUP_AND_EXECUTION.md) for full instru
 └── docs/
     ├── Business_results.md
     ├── DATA_DICTIONARY.md
-    ├── FINAL_PACKAGE_CONTENTS.txt
-    ├── FINAL_PROJECT_REVIEW.md
-    ├── GITHUB_PUBLISHING.md
     ├── KPI_DEFINITIONS.md
-    ├── LINKEDIN_POST.md
     ├── SETUP_AND_EXECUTION.md
     ├── SQL_WORKFLOW.md
     │
@@ -231,4 +221,4 @@ This repository's analysis code is provided as a portfolio project. The Olist da
 
 ## Author / portfolio
 
-[`Author`](Lakshay Sharma), [`LINKDIN`]()
+[`Author`](Lakshay Sharma), [`LINKDIN`](www.linkedin.com/in/lakshay-sharma-15116125a)
