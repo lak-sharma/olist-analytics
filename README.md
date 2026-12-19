@@ -219,4 +219,4 @@ This repository's analysis code is provided as a portfolio project. The Olist da
 
 ## Author / portfolio
 
-[`Author`](Lakshay Sharma), [`LINKDIN`](www.linkedin.com/in/lakshay-sharma-15116125a)
+[`Author`](Lakshay Sharma),[`www.linkedin.com/in/lakshay-sharma-15116125a']
