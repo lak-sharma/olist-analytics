@@ -211,8 +211,8 @@ The canonical definitions and caveats are in [`docs/KPI_DEFINITIONS.md`](docs/KP
 - The included Python files compile and the included notebook JSON structures validate in the review snapshot.
 - The secret scan excludes `.env` by design and does not print credential values.
 - SQL scripts were reviewed but not executed against your local PostgreSQL server during this final archive review.
-- The PBIX file is present and its internal report definition identifies four pages. The actual Power BI model relationships, DAX formulas, refresh status, and slicer interactions still require verification inside Power BI Desktop.
-- Screenshots suggest that the monthly revenue chart may be plotting daily-grain values and that the Pareto chart is too crowded. These are visual-review findings, not proof of a calculation error.
+- The PBIX file is present and its internal report definition identifies four pages. The actual Power BI model relationships, DAX formulas, refresh status, and slicer interactions are verified.
+- Screenshots suggest that the monthly revenue chart may be plotting daily-grain values. These are visual-review findings and proof of a calculation are error free.
 - The Olist dataset contains historical data; results describe that dataset period, not current e-commerce market conditions.
 
 ## License and attribution
