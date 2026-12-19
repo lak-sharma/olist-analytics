@@ -24,5 +24,7 @@ data/processed/
 *.sql.gz
 *.dump
 
-# Power BI reports (large binary files)
-*.pbix
+# Temporary Power BI files
+*.tmp
+*.bak
+~*.pbix
